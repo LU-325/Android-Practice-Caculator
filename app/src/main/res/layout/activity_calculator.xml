@@ -161,7 +161,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_margin="5dp"
-            android:text="/"
+            android:text="÷"
             app:layout_constraintBottom_toTopOf="@id/button_multiply"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/button_9"/>
@@ -171,10 +171,10 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_margin="15dp"
-        android:textSize="50sp"
+        android:textSize="80sp"
         android:gravity="center|end"
         android:singleLine="true"
-        tools:text="999999"
+        tools:text="0"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toTopOf="@id/guideline_horizontal_30_percent"
         />

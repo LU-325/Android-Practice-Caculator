@@ -52,7 +52,7 @@ class Calculator {
     }
 
     // 清除 (C)
-    fun clear() {
+    fun c() {
         display = "0"
         firstOperand = null
         pendingOperator = null

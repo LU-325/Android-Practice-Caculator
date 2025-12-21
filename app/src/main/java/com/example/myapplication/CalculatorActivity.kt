@@ -45,7 +45,7 @@ class CalculatorActivity : AppCompatActivity() {
         findViewById<Button>(R.id.button_eq).setOnClickListener { onOperatorClicked("+") }
         findViewById<Button>(R.id.button_minus).setOnClickListener { onOperatorClicked("-") }
         findViewById<Button>(R.id.button_multiply).setOnClickListener { onOperatorClicked("x") }
-        findViewById<Button>(R.id.button_div).setOnClickListener { onOperatorClicked("/") }
+        findViewById<Button>(R.id.button_div).setOnClickListener { onOperatorClicked("÷") }
 
         findViewById<Button>(R.id.button_plus).setOnClickListener {
             calculator.calculate()
