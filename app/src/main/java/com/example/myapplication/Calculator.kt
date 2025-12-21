@@ -35,7 +35,7 @@ class Calculator {
                     when (op) {
                         "+" -> first + second
                         "-" -> first - second
-                        "×" -> first * second
+                        "x" -> first * second
                         "÷" -> if (second != 0) first / second else null
                         else -> second
                     }
@@ -52,7 +52,7 @@ class Calculator {
     }
 
     // 清除 (C)
-    fun c() {
+    fun clear() {
         display = "0"
         firstOperand = null
         pendingOperator = null

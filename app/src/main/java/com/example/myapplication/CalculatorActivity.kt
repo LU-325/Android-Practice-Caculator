@@ -52,9 +52,10 @@ class CalculatorActivity : AppCompatActivity() {
             updateDisplay()
         }
         findViewById<Button>(R.id.button_c).setOnClickListener {
-            calculator.calculate()
+            calculator.clear()
             updateDisplay()
         }
+
         updateDisplay()
     }
 
