@@ -6,5 +6,6 @@
     <string name="button_register">註冊</string>
     <string name="item_text_example">清單項目文字</string>
     <string name="text_cal">計算機</string>
+    <string name="text_Remember_account">記住帳號</string>
 
 </resources>

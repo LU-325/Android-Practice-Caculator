@@ -9,13 +9,14 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Bundle
+import android.os.Message
 import android.provider.MediaStore
 import android.widget.Button
 import android.widget.Toast
+import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
@@ -26,10 +27,13 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.myapplication.adapter.MyAdapter
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.imageview.ShapeableImageView
+import com.google.android.material.snackbar.Snackbar
 import java.io.File
 import java.io.FileOutputStream
 import java.io.InputStream
+import kotlin.time.Duration
 
 class MainActivity2 : AppCompatActivity(), MyAdapter.OnItemClickListener {
 
@@ -74,6 +78,7 @@ class MainActivity2 : AppCompatActivity(), MyAdapter.OnItemClickListener {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+        setupBackPressedHandler()
         sharedPreferences=getSharedPreferences(PREFS_NAME,MODE_PRIVATE)
 
         profileImageView = findViewById(R.id.profileImageView)
@@ -106,7 +111,7 @@ class MainActivity2 : AppCompatActivity(), MyAdapter.OnItemClickListener {
     }
 
     override fun onItemLongClick(position: Int, item: String) {
-        AlertDialog.Builder(this)
+        MaterialAlertDialogBuilder(this)
             .setTitle("選擇操作")
             .setItems(arrayOf("編輯", "刪除")) { _, which ->
                 when (which) {
@@ -174,7 +179,7 @@ class MainActivity2 : AppCompatActivity(), MyAdapter.OnItemClickListener {
      * 顯示權限被拒絕的對話框，提供使用者選項
      */
     private fun showPermissionDeniedDialog() {
-        AlertDialog.Builder(this)
+        MaterialAlertDialogBuilder(this)
             .setTitle("需要圖片權限")
             .setMessage("為了選擇圖片，應用程式需要存取您的圖片權限。請前往設定頁面開啟權限，或選擇「不再詢問」來取消操作。")
             .setPositiveButton("前往設定") { _, _ ->
@@ -235,7 +240,7 @@ class MainActivity2 : AppCompatActivity(), MyAdapter.OnItemClickListener {
         }
     }
     private fun showNoGalleryAppDialog() {
-        AlertDialog.Builder(this)
+        MaterialAlertDialogBuilder(this)
             .setTitle("無法選擇圖片")
             .setMessage("您的裝置上沒有找到圖片選擇器應用程式。請安裝一個圖庫應用程式（如 Google Photos）或檔案管理器，然後重試。")
             .setPositiveButton("前往 Play 商店") { _, _ ->
@@ -354,5 +359,36 @@ class MainActivity2 : AppCompatActivity(), MyAdapter.OnItemClickListener {
             // 沒有保存的圖片，顯示預設圖片
             profileImageView.setImageResource(R.mipmap.ic_launcher_round)
         }
+    }
+    /**
+     * 設定返回鍵處理器
+     */
+    private fun setupBackPressedHandler() {
+        val callback = object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                showExitConfirmationDialog()
+            }
+        }
+        onBackPressedDispatcher.addCallback(this, callback)
+    }
+    private fun showExitConfirmationDialog(){
+        MaterialAlertDialogBuilder(this)
+            .setMessage("你確定要離開應用程式嗎?")
+            .setTitle("離開應用程式")
+            .setPositiveButton("離開") {_, _->
+                // 使用者確定離開,關閉應用程式
+                finishAffinity()
+            }
+            .setNegativeButton("取消") { dialog, _ ->
+                // 使用者取消,關閉對話框
+                dialog.dismiss()
+            }
+
+        .setCancelable(true)
+        .show()
+    }
+    private fun showSnackbar(message: String,duration: Int){
+        val rootView=findViewById<android.view.View>(R.id.main)
+        Snackbar.make(rootView,message,duration).show()
     }
 }
