@@ -9,7 +9,6 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Bundle
-import android.os.Message
 import android.provider.MediaStore
 import android.widget.Button
 import android.widget.Toast
@@ -33,7 +32,6 @@ import com.google.android.material.snackbar.Snackbar
 import java.io.File
 import java.io.FileOutputStream
 import java.io.InputStream
-import kotlin.time.Duration
 
 class MainActivity2 : AppCompatActivity(), MyAdapter.OnItemClickListener {
 
@@ -58,14 +56,15 @@ class MainActivity2 : AppCompatActivity(), MyAdapter.OnItemClickListener {
                 if (selectedImageUri != null) {
                     if(saveImageToInternalStorage(selectedImageUri)){
                             loadSavedImage()
-                            Toast.makeText(this, "成功選擇圖片！", Toast.LENGTH_SHORT).show()
-                    }else{Toast.makeText(this, "儲存圖片失敗。請重試。", Toast.LENGTH_SHORT).show()
+                        showSnackbar( "成功選擇圖片！", Snackbar.LENGTH_SHORT)
+                    }else{
+                        showSnackbar( "儲存圖片失敗。請重試。", Snackbar.LENGTH_LONG)
                     }
                 } else {
-                    Toast.makeText(this, "無法取得圖片。", Toast.LENGTH_SHORT).show()
+                    showSnackbar("無法取得圖片。",Snackbar.LENGTH_SHORT)
                 }
             } else if (result.resultCode == Activity.RESULT_CANCELED) {
-                Toast.makeText(this, "取消選擇圖片。", Toast.LENGTH_SHORT).show()
+                showSnackbar( "取消選擇圖片。", Snackbar.LENGTH_SHORT)
             }
         }
 
@@ -383,12 +382,13 @@ class MainActivity2 : AppCompatActivity(), MyAdapter.OnItemClickListener {
                 // 使用者取消,關閉對話框
                 dialog.dismiss()
             }
+            .setCancelable(true)
+            .show()
 
-        .setCancelable(true)
-        .show()
     }
     private fun showSnackbar(message: String,duration: Int){
         val rootView=findViewById<android.view.View>(R.id.main)
         Snackbar.make(rootView,message,duration).show()
     }
 }
+
